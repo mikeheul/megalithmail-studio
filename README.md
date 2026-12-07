@@ -36,8 +36,13 @@ commande, mot de passe oublié…) et les affiche dans une boîte de réception 
 Le bouton **Comment connecter mon site ?** affiche le code prêt à copier pour
 `php.ini` (fonction `mail()`), PHPMailer, Laravel et Symfony.
 
-Avec **MonolithStack Studio**, le fichier à modifier est
-`C:\MonolithStack\conf\php.ini`. Redémarrez Apache après le changement.
+Avec **MonolithStack Studio**, le fichier `php.ini` est regénéré à chaque
+démarrage : placez plutôt ces deux lignes au début de votre code PHP.
+
+```php
+ini_set('SMTP', '127.0.0.1');
+ini_set('smtp_port', '1025');
+```
 
 ## Où sont les mails ?
 
@@ -47,37 +52,21 @@ Thunderbird) et un fichier `.json` par message. Les réglages sont dans
 `MEGALITHMAIL_HOME` change ce dossier. Par défaut, les mails sont conservés
 7 jours.
 
-## Construire l'application
+## Installer
 
-Prérequis : Node.js 20 ou plus récent.
+1. Téléchargez `MegalithMail-Studio-Setup-<version>.exe` depuis la page
+   **Releases** du dépôt, puis lancez-le.
+2. L'application n'est pas signée numériquement : au premier lancement, Windows
+   peut afficher *« Windows a protégé votre ordinateur »*. Cliquez sur
+   **Informations complémentaires**, puis **Exécuter quand même**.
+3. Ouvrez MegalithMail Studio, puis réglez votre site comme indiqué ci-dessus.
 
-```
-npm install
-npm start        # lancer en mode développement
-npm run dist     # installateur + ZIP dans dist/ (à lancer sous Windows)
-```
-
-L'installateur est unique : `MegalithMail-Studio-Setup-<version>.exe`.
-L'application n'est pas signée numériquement : Windows peut afficher
-*« Windows a protégé votre ordinateur »* au premier lancement
-(**Informations complémentaires** puis **Exécuter quand même**).
-
-## Tests
-
-```
-node tests/core.test.js                                   # serveur SMTP, stockage, réglages
-xvfb-run -a npx electron --no-sandbox tests/harness.js    # interface réelle (Linux)
-```
-
-Le second test lance l'application, envoie de vrais mails au serveur SMTP et
-vérifie l'interface ; il écrit des captures dans `/tmp/mmshots`.
+Une archive ZIP est aussi disponible si vous préférez ne rien installer.
 
 ## Limites
 
 - Pas de chiffrement (STARTTLS) ni d'authentification : l'outil est fait pour un
   usage local uniquement.
 - Taille maximale d'un message : 30 Mo.
-- Version 0.1.1 testée sous Linux ; l'installateur Windows, les notifications
-  natives et le démarrage avec Windows restent à valider sur un poste Windows.
 
 © 2026 Mickaël MURMANN
